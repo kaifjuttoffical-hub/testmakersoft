@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Chapter 1 | Class 9 Computer Science
+    </title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        EDU PAPER MAKER
+    </div>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <h1>
+        Chapter 1
+    </h1>
+
+    <h2>
+        💻 Computer Fundamentals
+    </h2>
+
+    <p>
+        Class 9 — Computer Science
+    </p>
+
+</section>
+
+
+<!-- QUESTION BANK -->
+
+<section class="classes">
+
+    <h2>
+        📚 Question Bank
+    </h2>
+
+
+    <!-- MCQs -->
+
+    <div class="card">
+
+        <h2>
+            📝 MCQs
+        </h2>
+
+
+        <div class="question">
+
+            <strong>
+                1. What is the brain of a computer?
+            </strong>
+
+            <div class="options">
+
+                A) Keyboard<br>
+                B) Mouse<br>
+                C) CPU<br>
+                D) Monitor
+
+            </div>
+
+
+            <button
+                class="btn"
+                onclick="addQuestion(
+                    'MCQ',
+                    'What is the brain of a computer?',
+                    ['Keyboard','Mouse','CPU','Monitor']
+                )">
+
+                ➕ Add
+
+            </button>
+
+        </div>
+
+
+        <div class="question">
+
+            <strong>
+                2. Which device is used to enter data?
+            </strong>
+
+            <div class="options">
+
+                A) Monitor<br>
+                B) Keyboard<br>
+                C) Speaker<br>
+                D) Printer
+
+            </div>
+
+
+            <button
+                class="btn"
+                onclick="addQuestion(
+                    'MCQ',
+                    'Which device is used to enter data?',
+                    ['Monitor','Keyboard','Speaker','Printer']
+                )">
+
+                ➕ Add
+
+            </button>
+
+        </div>
+
+
+        <div class="question">
+
+            <strong>
+                3. Which one is an output device?
+            </strong>
+
+            <div class="options">
+
+                A) Keyboard<br>
+                B) Mouse<br>
+                C) Monitor<br>
+                D) Scanner
+
+            </div>
+
+
+            <button
+                class="btn"
+                onclick="addQuestion(
+                    'MCQ',
+                    'Which one is an output device?',
+                    ['Keyboard','Mouse','Monitor','Scanner']
+                )">
+
+                ➕ Add
+
+            </button>
+
+        </div>
+
+
+        <div class="question">
+
+            <strong>
+                4. Which device is used to print information?
+            </strong>
+
+            <div class="options">
+
+                A) Printer<br>
+                B) Mouse<br>
+                C) Keyboard<br>
+                D) Scanner
+
+            </div>
+
+
+            <button
+                class="btn"
+                onclick="addQuestion(
+                    'MCQ',
+                    'Which device is used to print information?',
+                    ['Printer','Mouse','Keyboard','Scanner']
+                )">
+
+                ➕ Add
+
+            </button>
+
+        </div>
+
+
+        <div class="question">
+
+            <strong>
+                5. Which device is used to move the pointer?
+            </strong>
+
+            <div class="options">
+
+                A) Monitor<br>
+                B) Mouse<br>
+                C) Printer<br>
+                D) Speaker
+
+            </div>
+
+
+            <button
+                class="btn"
+                onclick="addQuestion(
+                    'MCQ',
+                    'Which device is used to move the pointer?',
+                    ['Monitor','Mouse','Printer','Speaker']
+                )">
+
+                ➕ Add
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- SHORT QUESTIONS -->
+
+    <div class="card">
+
+        <h2>
+            ❓ Short Questions
+        </h2>
+
+
+        <div class="question">
+
+            <strong>
+                1. What is a computer?
+            </strong>
+
+            <br><br>
+
+            <button
+                class="btn"
+                onclick="addQuestion(
+                    'Short',
+                    'What is a computer?'
+                )">
+
+                ➕ Add
+
+            </button>
+
+        </div>
+
+
+        <div class="question">
+
+            <strong>
+                2. What is hardware?
+            </strong>
+
+            <br><br>
+
+            <button
+                class="btn"
+                onclick="addQuestion(
+                    'Short',
+                    'What is hardware?'
+                )">
+
+                ➕ Add
+
+            </button>
+
+        </div>
+
+
+        <div class="question">
+
+            <strong>
+                3. What is software?
+            </strong>
+
+            <br><br>
+
+            <button
+                class="btn"
+                onclick="addQuestion(
+                    'Short',
+                    'What is software?'
+                )">
+
+                ➕ Add
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- LONG QUESTIONS -->
+
+    <div class="card">
+
+        <h2>
+            📚 Long Questions
+        </h2>
+
+
+        <div class="question">
+
+            <strong>
+                1. Explain the basic parts of a computer.
+            </strong>
+
+            <br><br>
+
+            <button
+                class="btn"
+                onclick="addQuestion(
+                    'Long',
+                    'Explain the basic parts of a computer.'
+                )">
+
+                ➕ Add
+
+            </button>
+
+        </div>
+
+
+        <div class="question">
+
+            <strong>
+                2. Explain the difference between hardware and software.
+            </strong>
+
+            <br><br>
+
+            <button
+                class="btn"
+                onclick="addQuestion(
+                    'Long',
+                    'Explain the difference between hardware and software.'
+                )">
+
+                ➕ Add
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- SELECTED -->
+
+    <div class="card">
+
+        <h2>
+            📄 Selected Questions
+        </h2>
+
+
+        <h3>
+            📝 MCQs
+        </h3>
+
+        <div id="selectedMCQs">
+
+            No MCQs selected.
+
+        </div>
+
+
+        <h3>
+            ❓ Short Questions
+        </h3>
+
+        <div id="selectedShort">
+
+            No Short Questions selected.
+
+        </div>
+
+
+        <h3>
+            📚 Long Questions
+        </h3>
+
+        <div id="selectedLong">
+
+            No Long Questions selected.
+
+        </div>
+
+
+        <br>
+
+
+        <button
+            class="btn"
+            onclick="createPaper()">
+
+            📝 Create Paper
+
+        </button>
+
+
+    </div>
+
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 EDU PAPER MAKER
+    </p>
+
+</footer>
+
+
+<script>
+
+
+/* =========================
+   QUESTION STORAGE
+========================= */
+
+
+let selected = {
+
+    MCQ: [],
+
+    Short: [],
+
+    Long: []
+
+};
+
+
+
+/* =========================
+   ADD QUESTION
+========================= */
+
+
+function addQuestion(
+    type,
+    question,
+    options = []
+) {
+
+
+    let exists =
+        selected[type].some(
+            item =>
+                item.question === question
+        );
+
+
+    if (exists) {
+
+        alert(
+            "This question is already selected!"
+        );
+
+        return;
+
+    }
+
+
+    selected[type].push({
+
+        question: question,
+
+        options: options
+
+    });
+
+
+    showSelected();
+
+
+}
+
+
+
+/* =========================
+   REMOVE QUESTION
+========================= */
+
+
+function removeQuestion(
+    type,
+    index
+) {
+
+
+    selected[type].splice(
+        index,
+        1
+    );
+
+
+    showSelected();
+
+}
+
+
+
+/* =========================
+   SHOW SELECTED
+========================= */
+
+
+function showSelected() {
+
+
+    showType(
+        "MCQ",
+        "selectedMCQs"
+    );
+
+
+    showType(
+        "Short",
+        "selectedShort"
+    );
+
+
+    showType(
+        "Long",
+        "selectedLong"
+    );
+
+}
+
+
+
+/* =========================
+   SHOW TYPE
+========================= */
+
+
+function showType(
+    type,
+    elementID
+) {
+
+
+    let box =
+        document.getElementById(
+            elementID
+        );
+
+
+    if (
+        selected[type].length === 0
+    ) {
+
+        box.innerHTML =
+            "No questions selected.";
+
+        return;
+
+    }
+
+
+    let html = "";
+
+
+    selected[type].forEach(
+        function(item, index) {
+
+
+            html +=
+
+                `<div class="question">
+
+                    <strong>
+                        ${index + 1}.
+                        ${item.question}
+                    </strong>
+
+                    <br>
+
+                    <button
+                        class="btn"
+                        onclick="removeQuestion(
+                            '${type}',
+                            ${index}
+                        )">
+
+                        ❌ Remove
+
+                    </button>
+
+                </div>`;
+
+
+        }
+    );
+
+
+    box.innerHTML = html;
+
+}
+
+
+
+/* =========================
+   CREATE PAPER
+========================= */
+
+
+function createPaper() {
+
+
+    localStorage.setItem(
+        "paperMCQs",
+        JSON.stringify(
+            selected.MCQ
+        )
+    );
+
+
+    localStorage.setItem(
+        "paperShort",
+        JSON.stringify(
+            selected.Short
+        )
+    );
+
+
+    localStorage.setItem(
+        "paperLong",
+        JSON.stringify(
+            selected.Long
+        )
+    );
+
+
+    window.location.href =
+        "paper.html";
+
+}
+
+
+
+/* =========================
+   START
+========================= */
+
+
+showSelected();
+
+
+</script>
+
+
+</body>
+
+</html>

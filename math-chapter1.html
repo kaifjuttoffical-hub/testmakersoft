@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Class 9 Mathematics | Chapter 1
+    </title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        EDU PAPER MAKER
+    </div>
+
+</header>
+
+
+<section class="hero">
+
+    <h1>CLASS 9</h1>
+
+    <h2>📐 MATHEMATICS</h2>
+
+    <p>
+        Chapter 1 — Matrices and Determinants
+    </p>
+
+</section>
+
+
+<section class="classes">
+
+    <h2>📚 Chapter 1 Question Bank</h2>
+
+    <div class="class-container">
+
+        <a href="#mcqs" class="class-card">
+            📝
+            <br><br>
+            MCQs
+        </a>
+
+        <a href="#short" class="class-card">
+            ❓
+            <br><br>
+            Short Questions
+        </a>
+
+        <a href="#long" class="class-card">
+            📚
+            <br><br>
+            Long Questions
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- MCQs -->
+
+<section class="classes" id="mcqs">
+
+    <h2>📝 MCQs</h2>
+
+    <div class="card">
+
+        <p>
+            <strong>
+                1. What is a matrix?
+            </strong>
+        </p>
+
+        <p>A) A rectangular arrangement of numbers</p>
+        <p>B) A single number</p>
+        <p>C) A line</p>
+        <p>D) A circle</p>
+
+        <button class="btn"
+            onclick="addQuestion(
+                'MCQ',
+                'What is a matrix?'
+            )">
+
+            ➕ Add
+
+        </button>
+
+    </div>
+
+
+    <div class="card">
+
+        <p>
+            <strong>
+                2. What is the order of a matrix?
+            </strong>
+        </p>
+
+        <p>A) Rows × Columns</p>
+        <p>B) Columns × Columns</p>
+        <p>C) Rows + Columns</p>
+        <p>D) Rows − Columns</p>
+
+        <button class="btn"
+            onclick="addQuestion(
+                'MCQ',
+                'What is the order of a matrix?'
+            )">
+
+            ➕ Add
+
+        </button>
+
+    </div>
+
+
+    <div class="card">
+
+        <p>
+            <strong>
+                3. A matrix having one row is called:
+            </strong>
+        </p>
+
+        <p>A) Column matrix</p>
+        <p>B) Row matrix</p>
+        <p>C) Square matrix</p>
+        <p>D) Zero matrix</p>
+
+        <button class="btn"
+            onclick="addQuestion(
+                'MCQ',
+                'A matrix having one row is called:'
+            )">
+
+            ➕ Add
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- SHORT QUESTIONS -->
+
+<section class="classes" id="short">
+
+    <h2>❓ Short Questions</h2>
+
+
+    <div class="card">
+
+        <p>
+            <strong>
+                1. Define a matrix.
+            </strong>
+        </p>
+
+        <button class="btn"
+            onclick="addQuestion(
+                'Short',
+                'Define a matrix.'
+            )">
+
+            ➕ Add
+
+        </button>
+
+    </div>
+
+
+    <div class="card">
+
+        <p>
+            <strong>
+                2. What is the order of a matrix?
+            </strong>
+        </p>
+
+        <button class="btn"
+            onclick="addQuestion(
+                'Short',
+                'What is the order of a matrix?'
+            )">
+
+            ➕ Add
+
+        </button>
+
+    </div>
+
+
+    <div class="card">
+
+        <p>
+            <strong>
+                3. Define a square matrix.
+            </strong>
+        </p>
+
+        <button class="btn"
+            onclick="addQuestion(
+                'Short',
+                'Define a square matrix.'
+            )">
+
+            ➕ Add
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- LONG QUESTIONS -->
+
+<section class="classes" id="long">
+
+    <h2>📚 Long Questions</h2>
+
+
+    <div class="card">
+
+        <p>
+            <strong>
+                1. Explain different types of matrices with examples.
+            </strong>
+        </p>
+
+        <button class="btn"
+            onclick="addQuestion(
+                'Long',
+                'Explain different types of matrices with examples.'
+            )">
+
+            ➕ Add
+
+        </button>
+
+    </div>
+
+
+    <div class="card">
+
+        <p>
+            <strong>
+                2. Explain addition and subtraction of matrices.
+            </strong>
+        </p>
+
+        <button class="btn"
+            onclick="addQuestion(
+                'Long',
+                'Explain addition and subtraction of matrices.'
+            )">
+
+            ➕ Add
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- SELECTED QUESTIONS -->
+
+<section class="classes">
+
+    <div class="card">
+
+        <h2>
+            📄 Selected Questions
+        </h2>
+
+
+        <h3>
+            📝 MCQs
+        </h3>
+
+        <div id="selectedMCQs">
+            No MCQs selected.
+        </div>
+
+
+        <h3>
+            ❓ Short Questions
+        </h3>
+
+        <div id="selectedShort">
+            No Short Questions selected.
+        </div>
+
+
+        <h3>
+            📚 Long Questions
+        </h3>
+
+        <div id="selectedLong">
+            No Long Questions selected.
+        </div>
+
+
+        <br>
+
+
+        <button
+            class="btn"
+            onclick="createPaper()">
+
+            📝 Create Paper
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        © 2026 EDU PAPER MAKER
+    </p>
+
+</footer>
+
+
+<script>
+
+let selected = {
+
+    MCQ: [],
+    Short: [],
+    Long: []
+
+};
+
+
+function addQuestion(type, question) {
+
+    if (selected[type].includes(question)) {
+
+        alert(
+            "Question already selected!"
+        );
+
+        return;
+
+    }
+
+    selected[type].push(question);
+
+    showSelected();
+
+}
+
+
+function removeQuestion(type, index) {
+
+    selected[type].splice(
+        index,
+        1
+    );
+
+    showSelected();
+
+}
+
+
+function showSelected() {
+
+    showQuestions(
+        "MCQ",
+        "selectedMCQs"
+    );
+
+    showQuestions(
+        "Short",
+        "selectedShort"
+    );
+
+    showQuestions(
+        "Long",
+        "selectedLong"
+    );
+
+}
+
+
+function showQuestions(type, elementID) {
+
+    let box =
+        document.getElementById(
+            elementID
+        );
+
+
+    if (selected[type].length === 0) {
+
+        box.innerHTML =
+            "No questions selected.";
+
+        return;
+
+    }
+
+
+    let html = "";
+
+
+    selected[type].forEach(
+        function(question, index) {
+
+            html += `
+
+                <div class="card">
+
+                    <p>
+                        <strong>
+                            ${index + 1}.
+                            ${question}
+                        </strong>
+                    </p>
+
+                    <button
+                        class="btn"
+                        onclick="
+                            removeQuestion(
+                                '${type}',
+                                ${index}
+                            )
+                        ">
+
+                        ❌ Remove
+
+                    </button>
+
+                </div>
+
+            `;
+
+        }
+    );
+
+
+    box.innerHTML = html;
+
+}
+
+
+function createPaper() {
+
+    localStorage.setItem(
+        "paperMCQs",
+        JSON.stringify(selected.MCQ)
+    );
+
+
+    localStorage.setItem(
+        "paperShort",
+        JSON.stringify(selected.Short)
+    );
+
+
+    localStorage.setItem(
+        "paperLong",
+        JSON.stringify(selected.Long)
+    );
+
+
+    window.location.href =
+        "paper.html";
+
+}
+
+
+showSelected();
+
+</script>
+
+
+</body>
+
+</html>

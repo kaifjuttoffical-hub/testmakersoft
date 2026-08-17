@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Paper Maker</title>
+
+    <style>
+        @page {
+    size: A4;
+    margin: 12mm;
+}
+
+.paper {
+    width: 210mm;
+    min-height: 297mm;
+    box-sizing: border-box;
+    margin: 20px auto;
+    background: white;
+    padding: 15mm;
+    position: relative;
+    overflow: hidden;
+}
+
+@media print {
+
+    body {
+        background: white;
+        margin: 0;
+    }
+
+    .paper {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0;
+        padding: 15mm;
+        box-shadow: none;
+    }
+
+    header,
+    .settings,
+    .buttons {
+        display: none;
+    }
+
+}
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f7fb;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .settings {
+            max-width: 900px;
+            margin: 25px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ccc;
+        }
+
+        .settings h2 {
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .generate {
+            margin-top: 20px;
+            padding: 13px 25px;
+            background: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .paper {
+            position: relative;
+            overflow: hidden;
+            max-width: 900px;
+            margin: 30px auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 3px 15px #ccc;
+        }
+
+        .paper-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .watermark {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            opacity: 0.07;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .paper-logo {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+        }
+
+        .school-header {
+            text-align: center;
+        }
+
+        .school-header h1 {
+            margin: 8px 0;
+        }
+
+        .school-header h2 {
+            margin: 5px 0;
+        }
+
+        .school-header p {
+            margin: 5px;
+        }
+
+        .paper-info {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+            gap: 20px;
+        }
+
+        .section {
+            margin-top: 30px;
+        }
+
+        .section h2 {
+            border-bottom: 2px solid #172554;
+            padding-bottom: 8px;
+        }
+
+        .question {
+            margin: 18px 0;
+            line-height: 1.7;
+        }
+
+        .options {
+            margin-left: 20px;
+            line-height: 1.9;
+        }
+
+        .buttons {
+            text-align: center;
+            margin: 30px auto;
+        }
+
+        .btn {
+            padding: 12px 22px;
+            margin: 5px;
+            border: none;
+            border-radius: 7px;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .print {
+            background: #16a34a;
+        }
+
+        .pdf {
+            background: #dc2626;
+        }
+
+        @media print {
+
+            body {
+                background: white;
+            }
+
+            header,
+            .settings,
+            .buttons {
+                display: none;
+            }
+
+            .paper {
+                margin: 0;
+                max-width: none;
+                box-shadow: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <h1>EDU PAPER MAKER</h1>
+
+    <p>Custom Question Paper</p>
+
+</header>
+
+
+<!-- PAPER SETTINGS -->
+
+<div class="settings">
+
+    <h2>⚙️ Paper Information</h2>
+
+
+    <label>
+        Academy / School / College Name
+    </label>
+
+    <input
+        type="text"
+        id="academyName"
+        placeholder="Example: AL-HUDA ACADEMY">
+
+
+    <label>
+        Paper Title
+    </label>
+
+    <input
+        type="text"
+        id="paperTitle"
+        placeholder="Example: Monthly Test">
+
+
+    <label>
+        Class
+    </label>
+
+    <input
+        type="text"
+        id="className"
+        value="Class 9">
+
+
+    <label>
+        Subject
+    </label>
+
+    <input
+        type="text"
+        id="subjectName"
+        value="Computer Science">
+
+
+    <label>
+        Chapter
+    </label>
+
+    <input
+        type="text"
+        id="chapterName"
+        value="Chapter 1">
+
+
+    <label>
+        Teacher Name
+    </label>
+
+    <input
+        type="text"
+        id="teacherName"
+        placeholder="Optional">
+
+
+    <label>
+        Total Marks
+    </label>
+
+    <input
+        type="number"
+        id="totalMarks"
+        placeholder="Example: 50">
+
+
+    <label>
+        Logo
+    </label>
+
+    <input
+        type="file"
+        id="logoInput"
+        accept="image/*">
+
+
+    <button
+        class="generate"
+        onclick="generatePaper()">
+
+        📝 Generate Paper
+
+    </button>
+
+</div>
+
+
+<!-- PAPER -->
+
+<div class="paper">
+
+
+    <img
+        id="watermark"
+        class="watermark"
+        style="display:none;">
+
+
+    <div class="paper-content">
+
+
+        <div class="school-header">
+
+
+            <img
+                id="paperLogo"
+                class="paper-logo"
+                style="display:none;">
+
+
+            <h1 id="showAcademy">
+                ACADEMY / SCHOOL / COLLEGE
+            </h1>
+
+
+            <h2 id="showTitle">
+                QUESTION PAPER
+            </h2>
+
+
+            <p>
+
+                <strong id="showClass">
+                    Class 9
+                </strong>
+
+                &nbsp; | &nbsp;
+
+                <strong id="showSubject">
+                    Computer Science
+                </strong>
+
+            </p>
+
+
+            <p id="showChapter">
+                Chapter 1
+            </p>
+
+
+            <p id="showTeacher"></p>
+
+
+        </div>
+
+
+        <hr>
+
+
+        <div class="paper-info">
+
+            <span>
+                Student Name:
+                __________________________
+            </span>
+
+            <span>
+                Roll No:
+                __________
+            </span>
+
+        </div>
+
+
+        <div class="paper-info">
+
+            <span>
+                Date:
+                ______________
+            </span>
+
+            <span>
+                Total Marks:
+                <strong id="showMarks">_____</strong>
+            </span>
+
+        </div>
+
+
+        <hr>
+
+
+        <!-- MCQs -->
+
+        <div class="section">
+
+            <h2>
+                Section A — MCQs
+            </h2>
+
+            <div id="mcqs"></div>
+
+        </div>
+
+
+        <!-- SHORT -->
+
+        <div class="section">
+
+            <h2>
+                Section B — Short Questions
+            </h2>
+
+            <div id="shortQuestions"></div>
+
+        </div>
+
+
+        <!-- LONG -->
+
+        <div class="section">
+
+            <h2>
+                Section C — Long Questions
+            </h2>
+
+            <div id="longQuestions"></div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- BUTTONS -->
+
+<div class="buttons">
+
+    <button
+        class="btn print"
+        onclick="window.print()">
+
+        🖨 Print Paper
+
+    </button>
+
+
+    <button
+        class="btn pdf"
+        onclick="window.print()">
+
+        📄 Save as PDF
+
+    </button>
+
+</div>
+
+
+<script>
+
+
+/* SELECTED QUESTIONS */
+
+let mcqs =
+    JSON.parse(
+        localStorage.getItem("paperMCQs")
+    ) || [];
+
+
+let shorts =
+    JSON.parse(
+        localStorage.getItem("paperShort")
+    ) || [];
+
+
+let longs =
+    JSON.parse(
+        localStorage.getItem("paperLong")
+    ) || [];
+
+
+
+/* GENERATE PAPER */
+
+function generatePaper() {
+
+
+    let academy =
+        document.getElementById("academyName").value;
+
+
+    let title =
+        document.getElementById("paperTitle").value;
+
+
+    let className =
+        document.getElementById("className").value;
+
+
+    let subject =
+        document.getElementById("subjectName").value;
+
+
+    let chapter =
+        document.getElementById("chapterName").value;
+
+
+    let teacher =
+        document.getElementById("teacherName").value;
+
+
+    let marks =
+        document.getElementById("totalMarks").value;
+
+
+    document.getElementById("showAcademy")
+        .innerText =
+        academy || "ACADEMY / SCHOOL / COLLEGE";
+
+
+    document.getElementById("showTitle")
+        .innerText =
+        title || "QUESTION PAPER";
+
+
+    document.getElementById("showClass")
+        .innerText =
+        className || "Class 9";
+
+
+    document.getElementById("showSubject")
+        .innerText =
+        subject || "Computer Science";
+
+
+    document.getElementById("showChapter")
+        .innerText =
+        chapter || "Chapter 1";
+
+
+    document.getElementById("showTeacher")
+        .innerText =
+        teacher
+        ? "Teacher: " + teacher
+        : "";
+
+
+    document.getElementById("showMarks")
+        .innerText =
+        marks || "_____";
+
+
+    /* SAVE PAPER INFO */
+
+    localStorage.setItem(
+        "academyName",
+        academy
+    );
+
+    localStorage.setItem(
+        "paperTitle",
+        title
+    );
+
+    localStorage.setItem(
+        "className",
+        className
+    );
+
+    localStorage.setItem(
+        "subjectName",
+        subject
+    );
+
+    localStorage.setItem(
+        "chapterName",
+        chapter
+    );
+
+    localStorage.setItem(
+        "teacherName",
+        teacher
+    );
+
+    localStorage.setItem(
+        "totalMarks",
+        marks
+    );
+
+
+    /* LOGO */
+
+    let file =
+        document.getElementById("logoInput")
+        .files[0];
+
+
+    if (file) {
+
+        let reader =
+            new FileReader();
+
+
+        reader.onload = function(event) {
+
+
+            let logo =
+                event.target.result;
+
+
+            document.getElementById("paperLogo")
+                .src = logo;
+
+
+            document.getElementById("paperLogo")
+                .style.display = "block";
+
+
+            document.getElementById("watermark")
+                .src = logo;
+
+
+            document.getElementById("watermark")
+                .style.display = "block";
+
+
+            localStorage.setItem(
+                "paperLogo",
+                logo
+            );
+
+        };
+
+
+        reader.readAsDataURL(file);
+
+    }
+
+
+}
+
+
+/* LOAD SAVED INFORMATION */
+
+window.onload = function() {
+
+
+    document.getElementById("academyName")
+        .value =
+        localStorage.getItem("academyName") || "";
+
+
+    document.getElementById("paperTitle")
+        .value =
+        localStorage.getItem("paperTitle") || "";
+
+
+    document.getElementById("className")
+        .value =
+        localStorage.getItem("className") || "Class 9";
+
+
+    document.getElementById("subjectName")
+        .value =
+        localStorage.getItem("subjectName") || "Computer Science";
+
+
+    document.getElementById("chapterName")
+        .value =
+        localStorage.getItem("chapterName") || "Chapter 1";
+
+
+    document.getElementById("teacherName")
+        .value =
+        localStorage.getItem("teacherName") || "";
+
+
+    document.getElementById("totalMarks")
+        .value =
+        localStorage.getItem("totalMarks") || "";
+
+
+    let savedLogo =
+        localStorage.getItem("paperLogo");
+
+
+    if (savedLogo) {
+
+        document.getElementById("paperLogo")
+            .src = savedLogo;
+
+        document.getElementById("paperLogo")
+            .style.display = "block";
+
+
+        document.getElementById("watermark")
+            .src = savedLogo;
+
+        document.getElementById("watermark")
+            .style.display = "block";
+
+    }
+
+
+    generatePaper();
+
+
+    /* MCQs */
+
+    let mcqHTML = "";
+
+
+    mcqs.forEach(function(item, index) {
+
+
+        mcqHTML +=
+
+            `<div class="question">
+
+                <strong>
+                    ${index + 1}.
+                    ${item.question}
+                </strong>
+
+                <div class="options">
+
+                    ${item.options
+                        ? item.options.map(
+                            (option, i) =>
+                            `${String.fromCharCode(65 + i)}) ${option}`
+                          ).join("<br>")
+                        : ""
+                    }
+
+                </div>
+
+            </div>`;
+
+
+    });
+
+
+    document.getElementById("mcqs")
+        .innerHTML =
+        mcqHTML ||
+        "<p>No MCQs selected.</p>";
+
+
+    /* SHORT */
+
+    let shortHTML = "";
+
+
+    shorts.forEach(function(item, index) {
+
+
+        let question =
+            typeof item === "string"
+            ? item
+            : item.question;
+
+
+        shortHTML +=
+
+            `<div class="question">
+
+                <strong>
+                    ${index + 1}. ${question}
+                </strong>
+
+                <br><br>
+
+                Answer:
+                ______________________________________
+
+            </div>`;
+
+
+    });
+
+
+    document.getElementById("shortQuestions")
+        .innerHTML =
+        shortHTML ||
+        "<p>No Short Questions selected.</p>";
+
+
+    /* LONG */
+
+    let longHTML = "";
+
+
+    longs.forEach(function(item, index) {
+
+
+        let question =
+            typeof item === "string"
+            ? item
+            : item.question;
+
+
+        longHTML +=
+
+            `<div class="question">
+
+                <strong>
+                    ${index + 1}. ${question}
+                </strong>
+
+                <br><br>
+
+                ______________________________________________
+
+                <br><br>
+
+                ______________________________________________
+
+                <br><br>
+
+                ______________________________________________
+
+            </div>`;
+
+
+    });
+
+
+    document.getElementById("longQuestions")
+        .innerHTML =
+        longHTML ||
+        "<p>No Long Questions selected.</p>";
+
+};
+
+
+</script>
+
+
+</body>
+
+</html>

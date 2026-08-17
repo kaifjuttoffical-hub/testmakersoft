@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edu Paper Maker</title>
+
+    <link rel="stylesheet" href="style.css">
+    <a href="class9-computer.html" class="class-card">
+    💻 Class 9
+</a>
+
+    <style>
+
+        /* =========================
+           HOME PAGE
+        ========================= */
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #c7d2fe;
+        }
+
+
+        /* HERO */
+
+        .home-hero {
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            max-width: 1100px;
+            margin: auto;
+            padding: 70px 25px;
+        }
+
+        .hero-content {
+            flex: 1;
+            animation: slideUp 1s ease;
+        }
+
+        .hero-content h1 {
+            font-size: 52px;
+            margin-bottom: 10px;
+        }
+
+        .hero-content h2 {
+            color: #4f46e5;
+        }
+
+        .hero-content p {
+            color: #64748b;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 14px 25px;
+            border-radius: 10px;
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #4f46e5
+            );
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(79,70,229,0.3);
+        }
+
+
+        /* PROFILE */
+
+        .profile-box {
+            flex: 0 0 330px;
+            text-align: center;
+            animation: slideDown 1s ease;
+        }
+
+        .profile-box img {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 7px solid white;
+            box-shadow:
+                0 15px 40px rgba(0,0,0,0.18);
+
+            animation: float 4s ease-in-out infinite;
+        }
+
+
+        /* ABOUT */
+
+        .about-section {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .about-section h2 {
+            font-size: 32px;
+        }
+
+        .about-section p {
+            color: #64748b;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+
+        /* SERVICES */
+
+        .service-card {
+            cursor: default;
+        }
+
+
+        /* CONTACT */
+
+        .contact-section {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 40px 25px;
+            text-align: center;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .contact-section h2 {
+            font-size: 32px;
+        }
+
+        .contact-section p {
+            color: #64748b;
+        }
+
+        .contact-buttons {
+            margin-top: 25px;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            padding: 13px 22px;
+            margin: 6px;
+            border-radius: 9px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-4px);
+        }
+
+        .whatsapp {
+            background: #16a34a;
+        }
+
+        .call {
+            background: #2563eb;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .home-hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 50px;
+            }
+
+            .hero-content h1 {
+                font-size: 38px;
+            }
+
+            .profile-box img {
+                width: 220px;
+                height: 220px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+    <div class="navbar">
+
+        <div class="logo">
+            EDU PAPER MAKER
+        </div>
+
+        <nav class="nav-links">
+
+            <a href="#home">
+                Home
+            </a>
+
+            <a href="#about">
+                About
+            </a>
+
+            <a href="#tools">
+                Tools
+            </a>
+
+            <a href="#contact">
+                Contact
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="home-hero" id="home">
+
+
+    <div class="hero-content">
+
+        <h1>
+            EDU PAPER MAKER
+        </h1>
+
+        <h2>
+            Smart • Simple • Professional
+        </h2>
+
+        <p>
+            Create professional question papers,
+            manage question banks and prepare
+            school and academy papers easily.
+        </p>
+
+
+        <a
+            href="#tools"
+            class="hero-btn">
+
+            🚀 Explore Tools
+
+        </a>
+
+    </div>
+
+
+    <!-- YOUR PHOTO -->
+
+    <div class="profile-box">
+
+        <img
+            src="KAIF.JPEG.jpeg" "
+            alt="Founder">
+
+        <h2>
+            KAIF DEBATER
+        </h2>
+
+        <p>
+            Researcher • Debater • Writer
+        </p>
+
+    </div>
+
+
+</section>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section
+    class="about-section"
+    id="about">
+
+    <h2>
+        👤 About
+    </h2>
+
+    <p>
+
+        Welcome to <strong>EDU PAPER MAKER</strong> —
+        a simple platform designed to help
+        teachers, schools and academies create
+        professional question papers quickly.
+
+    </p>
+
+    <p>
+
+        Our goal is to make paper preparation
+        easier, faster and more organized.
+
+    </p>
+
+</section>
+
+
+<!-- =========================
+     TOOLS
+========================= -->
+
+<section
+    class="classes"
+    id="tools">
+
+    <h2>
+        🛠 Our Tools
+    </h2>
+
+
+    <div class="class-container">
+
+
+        <a
+            href="paper-maker.html"
+            class="class-card">
+
+            📝
+            <br><br>
+
+            Paper Maker
+
+        </a>
+
+
+        <a
+            href="result-card.html"
+            class="class-card">
+
+            📊
+            <br><br>
+
+            Result Card
+
+        </a>
+
+
+        <a
+            href="school-login.html"
+            class="class-card">
+
+            🏫
+            <br><br>
+
+            School Login
+
+        </a>
+
+
+        <a
+            href="admin.html"
+            class="class-card">
+
+            🔐
+            <br><br>
+
+            Admin Panel
+
+        </a>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CLASSES
+========================= -->
+
+<section class="classes">
+
+
+    <h2>
+        📚 Select Your Class
+    </h2>
+
+
+    <div class="class-container">
+
+
+        <a
+            href="class9.html"
+            class="class-card">
+
+            Class 9
+
+        </a>
+
+
+        <div class="class-card">
+            Class 3
+        </div>
+
+        <div class="class-card">
+            Class 4
+        </div>
+
+        <div class="class-card">
+            Class 5
+        </div>
+
+        <div class="class-card">
+            Class 6
+        </div>
+
+        <div class="class-card">
+            Class 7
+        </div>
+
+        <div class="class-card">
+            Class 8
+        </div>
+
+        <div class="class-card">
+            Class 10
+        </div>
+
+        <div class="class-card">
+            Class 11
+        </div>
+
+        <div class="class-card">
+            Class 12
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CONTACT
+========================= -->
+
+<section
+    class="contact-section"
+    id="contact">
+
+
+    <h2>
+        📞 Contact for Services
+    </h2>
+
+
+    <p>
+
+        Website development, Paper Maker setup,
+        Academy / School website and other
+        digital services کے لیے رابطہ کریں۔
+
+    </p>
+
+
+    <div class="contact-buttons">
+
+
+        <!-- بعد میں اپنا نمبر ڈالیں -->
+
+        <a
+            href="https://wa.me/923417250342"
+            class="contact-btn whatsapp"
+            target="_blank">
+
+            💬 WhatsApp
+
+        </a>
+
+
+        <!-- بعد میں اپنا نمبر ڈالیں -->
+
+        <a
+            href="tel:+923177416918"
+            class="contact-btn call">
+
+            ☎️ Call Now
+
+        </a>
+
+
+    </div>
+
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <p>
+        © 2026 EDU PAPER MAKER
+    </p>
+
+    <p>
+        Designed with ❤️ by KAIF DEBATER
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>
